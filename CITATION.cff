@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+title: "Reproducibility supplement for: Integral Planes and Unit-Norm Polytopes"
+message: "If you use this code or these certificates, please cite the article and this software."
+authors:
+  - family-names: Corradetti
+    given-names: Daniele
+    email: danielecorradetti@tecnico.ulisboa.pt
+    affiliation: "Grupo de Física Matemática, Instituto Superior Técnico, Lisboa, Portugal"
+type: software
+repository-code: "https://github.com/DCorradetti/integral-planes-unit-norm-polytopes"
+license: MIT
+preferred-citation:
+  type: article
+  authors:
+    - family-names: Corradetti
+      given-names: Daniele
+      email: danielecorradetti@tecnico.ulisboa.pt
+      affiliation: "Grupo de Física Matemática, Instituto Superior Técnico, Lisboa, Portugal"
+  title: "Integral Planes and Unit-Norm Polytopes"
+  journal: "Advances in Geometry"
+  year: 2026
+  notes: "Submitted"

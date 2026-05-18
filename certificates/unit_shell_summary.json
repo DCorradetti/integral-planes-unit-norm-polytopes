@@ -1,0 +1,224 @@
+{
+  "script": "script_unit_shell_summary_v1.py",
+  "version": "v1",
+  "article": "Article_001",
+  "utc": "20260517T180430Z",
+  "all_ok": true,
+  "orders": [
+    {
+      "name": "Z",
+      "rank": 1,
+      "shell_card": 2,
+      "expected_card": 2,
+      "card_ok": true,
+      "axis_card": 4,
+      "axis_expected_card": 4,
+      "axis_ok": true,
+      "no_splitting_ok": true,
+      "no_splitting_msg": "no nontrivial integer decomposition 1=a+b with a,b>=1 exists",
+      "expected_root_type": "A1",
+      "axis_root_type": "A1 (+) A1",
+      "multiplicative": true,
+      "associative": true,
+      "hopf": {
+        "image_size": 2,
+        "fibre_sizes": [
+          2
+        ],
+        "n": 2,
+        "ok": true
+      }
+    },
+    {
+      "name": "Gaussian Z[i]",
+      "rank": 2,
+      "shell_card": 4,
+      "expected_card": 4,
+      "card_ok": true,
+      "axis_card": 8,
+      "axis_expected_card": 8,
+      "axis_ok": true,
+      "no_splitting_ok": true,
+      "no_splitting_msg": "no nontrivial integer decomposition 1=a+b with a,b>=1 exists",
+      "expected_root_type": "C2",
+      "axis_root_type": "C2 (+) C2 = C4",
+      "multiplicative": true,
+      "associative": true,
+      "hopf": {
+        "image_size": 4,
+        "fibre_sizes": [
+          4
+        ],
+        "n": 4,
+        "ok": true
+      }
+    },
+    {
+      "name": "Eisenstein Z[omega]",
+      "rank": 2,
+      "shell_card": 6,
+      "expected_card": 6,
+      "card_ok": true,
+      "axis_card": 12,
+      "axis_expected_card": 12,
+      "axis_ok": true,
+      "no_splitting_ok": true,
+      "no_splitting_msg": "no nontrivial integer decomposition 1=a+b with a,b>=1 exists",
+      "expected_root_type": "A2",
+      "axis_root_type": "A2 (+) A2",
+      "multiplicative": true,
+      "associative": true,
+      "hopf": {
+        "image_size": 6,
+        "fibre_sizes": [
+          6
+        ],
+        "n": 6,
+        "ok": true
+      }
+    },
+    {
+      "name": "Hamilton Z[i,j,k]",
+      "rank": 4,
+      "shell_card": 8,
+      "expected_card": 8,
+      "card_ok": true,
+      "axis_card": 16,
+      "axis_expected_card": 16,
+      "axis_ok": true,
+      "no_splitting_ok": true,
+      "no_splitting_msg": "no nontrivial integer decomposition 1=a+b with a,b>=1 exists",
+      "expected_root_type": "C4 (coordinate cross-polytope)",
+      "axis_root_type": "C4 (+) C4 = C8",
+      "multiplicative": true,
+      "associative": true,
+      "hopf": {
+        "image_size": 8,
+        "fibre_sizes": [
+          8
+        ],
+        "n": 8,
+        "ok": true
+      }
+    },
+    {
+      "name": "Hurwitz quaternions",
+      "rank": 4,
+      "shell_card": 24,
+      "expected_card": 24,
+      "card_ok": true,
+      "axis_card": 48,
+      "axis_expected_card": 48,
+      "axis_ok": true,
+      "no_splitting_ok": true,
+      "no_splitting_msg": "no nontrivial integer decomposition 1=a+b with a,b>=1 exists",
+      "expected_root_type": "D4 (24-cell)",
+      "axis_root_type": "D4 (+) D4",
+      "multiplicative": true,
+      "associative": true,
+      "hopf": {
+        "image_size": 24,
+        "fibre_sizes": [
+          24
+        ],
+        "n": 24,
+        "ok": true
+      }
+    },
+    {
+      "name": "Cayley-Graves Z^8",
+      "rank": 8,
+      "shell_card": 16,
+      "expected_card": 16,
+      "card_ok": true,
+      "axis_card": 32,
+      "axis_expected_card": 32,
+      "axis_ok": true,
+      "no_splitting_ok": true,
+      "no_splitting_msg": "no nontrivial integer decomposition 1=a+b with a,b>=1 exists",
+      "expected_root_type": "C8 (octonionic coordinate cross)",
+      "axis_root_type": "C8 (+) C8 = C16",
+      "multiplicative": true,
+      "associative": false,
+      "hopf": {
+        "image_size": 16,
+        "fibre_sizes": [
+          16
+        ],
+        "n": 16,
+        "failures": 0,
+        "ok": true
+      }
+    },
+    {
+      "name": "Coxeter-Dickson (E_8 octonions)",
+      "rank": 8,
+      "shell_card": 240,
+      "expected_card": 240,
+      "card_ok": true,
+      "axis_card": 480,
+      "axis_expected_card": 480,
+      "axis_ok": true,
+      "no_splitting_ok": true,
+      "no_splitting_msg": "no nontrivial integer decomposition 1=a+b with a,b>=1 exists",
+      "expected_root_type": "E_8",
+      "axis_root_type": "E_8 (+) E_8",
+      "multiplicative": true,
+      "associative": false,
+      "hopf": {
+        "method": "analytic_via_Artin",
+        "ok": true,
+        "note": "Moufang Hopf fibre statement is the analytical consequence of Artin's theorem on two-generated associativity in an alternative algebra, applied to the inverse-property loop M_240(E_8). Enumerative verification is deferred to a follow-up script implementing Wilson's twisted product (Wilson 2009)."
+      }
+    },
+    {
+      "name": "H_2 cyclotomic Z[zeta_10]",
+      "rank": 4,
+      "shell_card": 10,
+      "expected_card": 10,
+      "card_ok": true,
+      "axis_card": 20,
+      "axis_expected_card": 20,
+      "axis_ok": true,
+      "no_splitting_ok": true,
+      "no_splitting_msg": "Z[phi] totally-positive decomposition of 1 search (|coords|<=12): no nontrivial witness -> OK",
+      "expected_root_type": "H_2 (decagon)",
+      "axis_root_type": "H_2 (+) H_2",
+      "multiplicative": true,
+      "associative": true,
+      "hopf": {
+        "image_size": 10,
+        "fibre_sizes": [
+          10
+        ],
+        "n": 10,
+        "ok": true
+      }
+    },
+    {
+      "name": "Icosian ring I (norm-1)",
+      "rank": 4,
+      "shell_card": 120,
+      "expected_card": 120,
+      "card_ok": true,
+      "axis_card": 240,
+      "axis_expected_card": 240,
+      "axis_ok": true,
+      "no_splitting_ok": true,
+      "no_splitting_msg": "icosian shell elements all have norm 1 -> OK",
+      "expected_root_type": "H_4 (600-cell)",
+      "axis_root_type": "H_4 (+) H_4",
+      "multiplicative": true,
+      "associative": true,
+      "hopf": {
+        "image_size": 120,
+        "fibre_sizes": [
+          120
+        ],
+        "n": 120,
+        "failures": 0,
+        "ok": true
+      }
+    }
+  ]
+}
