@@ -1,71 +1,83 @@
-# Upload Instructions
+# Upload Instructions (PowerShell + git, no `gh` required)
 
-This directory is a ready-to-upload Git repository skeleton for
-`https://github.com/DCorradetti/integral-planes-unit-norm-polytopes`.
+## Current local state
 
-The directory is **not** initialised as a Git repository yet, because that
-requires running git commands with your local credentials. The simplest
-paths are below.
+The repository skeleton in this directory is **already initialised** and the
+files **already committed** to the local `main` branch. The remote `origin`
+points to `https://github.com/DCorradetti/integral-planes-unit-norm-polytopes.git`.
 
-## Option A — One-shot upload via the GitHub CLI (recommended)
+You can verify with:
 
-Prerequisites: the GitHub CLI `gh` installed and authenticated as
-`DCorradetti`.
-
-From this directory (`5. Varie/github_DCorradetti_integral-planes/`):
-
-```bash
-git init
-git add .
-git commit -m "Initial commit: reproducibility supplement for Integral Planes and Unit-Norm Polytopes"
-gh repo create DCorradetti/integral-planes-unit-norm-polytopes \
-    --public \
-    --source=. \
-    --description "Scripts and certificates for the article 'Integral Planes and Unit-Norm Polytopes' (Adv. Geom., submitted 2026)." \
-    --push
+```powershell
+git -C "I:\O meu disco\SCIENZA\(2026) Z0517 Polytopes and Integral Systems\5. Varie\github_DCorradetti_integral-planes" status
+git -C "I:\O meu disco\SCIENZA\(2026) Z0517 Polytopes and Integral Systems\5. Varie\github_DCorradetti_integral-planes" log --oneline
+git -C "I:\O meu disco\SCIENZA\(2026) Z0517 Polytopes and Integral Systems\5. Varie\github_DCorradetti_integral-planes" remote -v
 ```
 
-The `gh repo create … --push` step creates the remote, sets it as `origin`,
-and pushes the initial commit in a single call.
+The only step left is the **push** to GitHub, which requires the remote
+repository to already exist (since `gh` is not installed locally to create
+it from the CLI).
 
-## Option B — Manual upload through the GitHub web UI
+## Final step: create the empty repo on GitHub, then push
 
-1. Visit <https://github.com/new>.
-2. Owner: `DCorradetti`. Repository name: `integral-planes-unit-norm-polytopes`.
-3. Description: *Scripts and certificates for the article "Integral Planes and Unit-Norm Polytopes" (Adv. Geom., submitted 2026).*
-4. Public.
-5. **Do not** initialise with a README, .gitignore, or LICENSE (the skeleton already provides them).
-6. Create the repository, then on the empty-repo landing page click **uploading an existing file** and drag the contents of this directory in. Keep the directory structure (drag the folders `scripts/`, `certificates/`, `paper/` as folders, plus the three files at the root).
-7. Commit message: *Initial commit: reproducibility supplement*.
+### A. Create the empty repository on GitHub (web UI, ~30 seconds)
 
-## Option C — Standard `git remote add` flow
+1. Open <https://github.com/new>.
+2. Owner: `DCorradetti`.
+3. Repository name: `integral-planes-unit-norm-polytopes`.
+4. Description (paste verbatim):
+   > Scripts and certificates for the article *Integral Planes and Unit-Norm Polytopes* (Advances in Geometry, submitted 2026).
+5. Visibility: **Public**.
+6. **IMPORTANT**: leave the *Initialize this repository* checkboxes **unchecked** (no README, no .gitignore, no LICENSE) — the local repo already has these and the push will fail if the remote has different initial commits.
+7. Click **Create repository**.
 
-```bash
-git init
-git add .
-git commit -m "Initial commit: reproducibility supplement"
-git branch -M main
-git remote add origin https://github.com/DCorradetti/integral-planes-unit-norm-polytopes.git
+### B. Push from PowerShell
+
+Open PowerShell, then run **either** of the following:
+
+**One-liner (recommended):**
+
+```powershell
+git -C "I:\O meu disco\SCIENZA\(2026) Z0517 Polytopes and Integral Systems\5. Varie\github_DCorradetti_integral-planes" push -u origin main
+```
+
+**Or cd then push:**
+
+```powershell
+cd "I:\O meu disco\SCIENZA\(2026) Z0517 Polytopes and Integral Systems\5. Varie\github_DCorradetti_integral-planes"
 git push -u origin main
 ```
 
-(Requires the empty repository to already exist on GitHub.)
+If you have not authenticated git for GitHub on this machine, the first
+push will pop a Git Credential Manager browser dialog asking you to sign in
+as `DCorradetti`. Approve it; the credential will be cached for future
+pushes.
+
+## What went wrong the first time
+
+The earlier instructions used bash-style line continuation `\` at end-of-line.
+PowerShell uses backtick `` ` `` for line continuation, not backslash. The
+correct multi-line PowerShell form would be:
+
+```powershell
+gh repo create DCorradetti/integral-planes-unit-norm-polytopes `
+    --public `
+    --source=. `
+    --description "Scripts and certificates for the article 'Integral Planes and Unit-Norm Polytopes' (Adv. Geom., submitted 2026)." `
+    --push
+```
+
+Note the backticks at end of each continued line. **This still requires `gh`
+to be installed**, which is not the case on this machine. If you want the
+one-shot `gh` flow in the future, install it with
+`winget install GitHub.cli`, then run the block above.
 
 ## After uploading
 
-- Add a topic on the repo's settings page: `non-associative-algebra`, `octonions`, `root-systems`, `polytopes`, `reproducibility`.
-- Enable GitHub Pages from the repository **Settings → Pages** if you want to publish the README as a static site at
-  `https://dcorradetti.github.io/integral-planes-unit-norm-polytopes/`. Source: `main` branch, root.
-- Add a link from your existing repo `https://github.com/DCorradetti/` profile README, if any.
+- Add topics in **Settings → Topics**: `non-associative-algebra`, `octonions`, `root-systems`, `polytopes`, `reproducibility`, `coxeter-groups`.
+- Optionally enable GitHub Pages (**Settings → Pages**, source: `main` / root) to serve the README at
+  `https://dcorradetti.github.io/integral-planes-unit-norm-polytopes/`.
 
-## What to delete from this skeleton before pushing (nothing)
+## When the article is accepted
 
-The skeleton is already minimal. The only file specific to this hand-off is
-`UPLOAD_INSTRUCTIONS.md` (the file you are reading). You can include or
-exclude it from the commit at your discretion; it does no harm to leave it in.
-
-## Suggested README updates after the article is accepted
-
-When the article is accepted by *Advances in Geometry*, update the README's
-"Citation" block to include the journal volume, year, and DOI, and update
-`CITATION.cff` accordingly.
+Update the README's "Citation" block and `CITATION.cff` with the journal volume, year, and DOI.
